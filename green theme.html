@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROMPT WEAR | Verdant Glassmorphism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- VERDANT NATURE THEME & GLASSMORPHISM --- */
+        :root {
+            /* The signature pale lime/neon green from the reference */
+            --primary-accent: #d4ff7a; 
+            --primary-gradient: linear-gradient(135deg, #d4ff7a 0%, #a2f241 100%);
+            
+            /* Darker, greener glass effects */
+            --glass-bg: rgba(10, 15, 10, 0.45);
+            --glass-border: rgba(212, 255, 122, 0.15);
+            --glass-blur: blur(24px);
+            
+            --text-light: #ffffff;
+            --text-muted: #a3b899; /* Green-tinted grey for muted text */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: #050805;
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            /* Dark Mossy Background Image to match the reference */
+            background-image: 
+                linear-gradient(to bottom, rgba(5, 8, 5, 0.7) 0%, rgba(5, 8, 5, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Ambient Glowing Orbs (Adjusted to green/yellow) */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: #4caf50;
+            top: -150px; left: -150px;
+        }
+        .orb-2 {
+            width: 600px; height: 600px;
+            background: #d4ff7a;
+            bottom: -250px; right: -150px;
+            opacity: 0.15;
+        }
+
+        /* Glass Utility Classes */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255,255,255,0.1);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 100;
+            background: rgba(5, 8, 5, 0.5);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo::before {
+            content: '🌿'; /* Little nod to the verdant theme */
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-light);
+        }
+
+        /* Primary Accent Buttons */
+        .cart-nav-btn {
+            background: var(--primary-gradient);
+            color: #050805;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(212, 255, 122, 0.2);
+        }
+        .cart-nav-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 0 25px rgba(212, 255, 122, 0.4);
+        }
+
+        /* --- PAGE CONTAINERS --- */
+        .page-section {
+            display: none;
+            padding: 10rem 5% 4rem;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME PAGE --- */
+        .hero {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            letter-spacing: -1px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .btn-large {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            background: var(--primary-gradient);
+            color: #050805;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(212, 255, 122, 0.2);
+        }
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(212, 255, 122, 0.5);
+        }
+
+        .how-it-works-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .step-card {
+            flex: 1;
+            padding: 2.5rem 2rem;
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .step-card:hover { 
+            transform: translateY(-5px); 
+            border-color: rgba(212, 255, 122, 0.4);
+        }
+        .step-number {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-number::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: rgba(212, 255, 122, 0.2);
+            border-radius: 50%;
+            border: 1px solid var(--primary-accent);
+        }
+        .step-card h3 {
+            font-weight: 400;
+            font-size: 1.3rem;
+        }
+
+        /* --- DESIGN PAGE --- */
+        .design-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .design-controls, .design-preview { padding: 3rem; }
+
+        .input-box {
+            width: 100%;
+            height: 120px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 300;
+            resize: none;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+        .input-box:focus { outline: none; border-color: var(--primary-accent); }
+
+        .clothing-types {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+        }
+        .cloth-btn {
+            flex: 1;
+            padding: 1.2rem 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .cloth-btn.selected {
+            background: rgba(212, 255, 122, 0.08);
+            border-color: var(--primary-accent);
+            box-shadow: inset 0 0 20px rgba(212, 255, 122, 0.05);
+        }
+
+        .mockup-area {
+            width: 100%;
+            height: 400px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(212, 255, 122, 0.3);
+            flex-direction: column;
+            margin-bottom: 2rem;
+        }
+
+        /* --- COMMUNITY PAGE --- */
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .community-card { padding: 1.5rem; transition: transform 0.3s; }
+        .community-card:hover { transform: translateY(-5px); }
+        .com-img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+        .com-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* --- BULK PAGE --- */
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus { outline: none; border-color: var(--primary-accent); }
+
+        /* --- CART PAGE --- */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        button.action-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            transition: all 0.3s;
+        }
+        button.action-btn:hover { 
+            background: var(--primary-accent); 
+            color: #000;
+            border-color: var(--primary-accent);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <nav>
+        <div class="logo" onclick="navigate('home')">PROMPT WEAR</div>
+        <div class="nav-links">
+            <a onclick="navigate('home')" id="nav-home" class="active">Home</a>
+            <a onclick="navigate('design')" id="nav-design">Design</a>
+            <a onclick="navigate('community')" id="nav-community">Community</a>
+            <a onclick="navigate('bulk')" id="nav-bulk">Bulk Orders</a>
+        </div>
+        <button class="cart-nav-btn" onclick="navigate('cart')" id="cart-counter">Cart [0]</button>
+    </nav>
+
+    <main id="home" class="page-section active">
+        <div class="hero">
+            <h1>DESIGN YOUR IDENTITY</h1>
+            <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                Store designs never match your imagination. Type what you want, let our AI generate the graphics, and we'll ship it directly to you.
+            </p>
+            <button class="btn-large" onclick="navigate('design')">Start Designing →</button>
+        </div>
+
+        <div class="how-it-works-row">
+            <div class="step-card glass-panel">
+                <div class="step-number">01</div>
+                <h3>Enter Prompt</h3>
+                <p style="color: var(--text-muted); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.5;">Type your vision in English or regional languages.</p>
+            </div>
+            <div class="step-card glass-panel">
+                <div class="step-number">02</div>
+                <h3>AI Generates</h3>
+                <p style="color: var(--text-muted); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.5;">Our AI creates a stunning, high-res graphic instantly.</p>
+            </div>
+            <div class="step-card glass-panel">
+                <div class="step-number">03</div>
+                <h3>Pick Apparel</h3>
+                <p style="color: var(--text-muted); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.5;">Choose from premium T-Shirts, Hoodies, or Shirts.</p>
+            </div>
+            <div class="step-card glass-panel">
+                <div class="step-number">04</div>
+                <h3>We Deliver</h3>
+                <p style="color: var(--text-muted); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.5;">Checkout securely and get it shipped straight to your door.</p>
+            </div>
+        </div>
+    </main>
+
+    <main id="design" class="page-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 2rem; font-weight: 400;">Design Studio</h2>
+        <div class="design-layout">
+            
+            <div class="design-controls glass-panel">
+                <h3 style="font-weight: 400; margin-bottom: 0.5rem;">1. Graphic Prompt</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Describe your perfect design.</p>
+                <textarea id="ai-prompt" class="input-box" placeholder="e.g. A neon cyberpunk samurai under a rainy street lamp..."></textarea>
+                <button class="action-btn" style="width: 100%; margin-bottom: 2rem; background: var(--primary-accent); color: #000;" onclick="simulateAIGeneration()">Generate Design ✨</button>
+
+                <h3 style="font-weight: 400; margin-bottom: 0.5rem;">2. Choose Clothing</h3>
+                <div class="clothing-types">
+                    <div class="cloth-btn selected" onclick="selectGarment(this, 'T-Shirt', 699)">T-Shirt<br><small style="color: var(--text-muted);">₹699</small></div>
+                    <div class="cloth-btn" onclick="selectGarment(this, 'Oversized Shirt', 899)">Shirt<br><small style="color: var(--text-muted);">₹899</small></div>
+                    <div class="cloth-btn" onclick="selectGarment(this, 'Hoodie', 1299)">Hoodie<br><small style="color: var(--text-muted);">₹1299</small></div>
+                </div>
+            </div>
+
+            <div class="design-preview glass-panel">
+                <div class="mockup-area" id="mockup-display">
+                    <span style="color: rgba(255,255,255,0.3);">[ Graphic Preview Placeholder ]</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">Awaiting AI Generation...</span>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                    <div>
+                        <span style="display:block; color: var(--text-muted); font-size: 0.9rem;">Total Price</span>
+                        <h2 id="current-price" style="font-weight: 400;">₹699</h2>
+                    </div>
+                    <button class="action-btn" style="background: var(--text-light); color: #000;" onclick="addDesignToCart()">Add to Cart 🛒</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="community" class="page-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 400;">Community Drops</h2>
+        <p style="color: var(--text-muted); margin-bottom: 3rem;">Buy graphics created by other users. Creators earn royalties.</p>
+        
+        <div class="community-grid">
+            <div class="community-card glass-panel">
+                <div class="com-img-placeholder">[ Neon Tiger Design ]</div>
+                <h3 style="font-weight: 400;">Urban Jungle Glow</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">By @street_ninja</p>
+                <div class="com-footer">
+                    <h4 style="font-weight: 400;">₹699</h4>
+                    <button class="action-btn" onclick="addCommunityItem('Urban Jungle Glow T-Shirt', 699)">Buy Now</button>
+                </div>
+            </div>
+            <div class="community-card glass-panel">
+                <div class="com-img-placeholder">[ Retro Synthwave Design ]</div>
+                <h3 style="font-weight: 400;">Miami Vice Sunset</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">By @retro_wave80s</p>
+                <div class="com-footer">
+                    <h4 style="font-weight: 400;">₹699</h4>
+                    <button class="action-btn" onclick="addCommunityItem('Miami Vice T-Shirt', 699)">Buy Now</button>
+                </div>
+            </div>
+            <div class="community-card glass-panel">
+                <div class="com-img-placeholder">[ Minimal Geometric Design ]</div>
+                <h3 style="font-weight: 400;">Bauhaus Blocks</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">By @minimal_mind</p>
+                <div class="com-footer">
+                    <h4 style="font-weight: 400;">₹699</h4>
+                    <button class="action-btn" onclick="addCommunityItem('Bauhaus Blocks T-Shirt', 699)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="bulk" class="page-section">
+        <div style="max-width: 600px; margin: 0 auto;" class="glass-panel">
+            <div style="padding: 3rem;">
+                <h2 style="margin-bottom: 1rem; font-weight: 400;">College Bulk Orders</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Need merch for your college fest or club? Get specialized volume pricing.</p>
+                
+                <input type="text" class="form-input" placeholder="College / Organization Name">
+                <input type="email" class="form-input" placeholder="Contact Email">
+                <input type="number" class="form-input" placeholder="Estimated Quantity (Min 50)">
+                <textarea class="form-input" style="height: 100px; resize: none;" placeholder="Describe your requirements..."></textarea>
+                
+                <button class="action-btn" style="width: 100%; background: var(--text-light); color: #000; margin-top: 1rem;" onclick="alert('Bulk request sent! We will email you a quote soon.')">Request Quote</button>
+            </div>
+        </div>
+    </main>
+
+    <main id="cart" class="page-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 2rem; font-weight: 400;">Your Cart</h2>
+        
+        <div id="empty-cart-msg" style="text-align: center; padding: 4rem; color: var(--text-muted);">
+            Your cart is completely empty. Go design something cool!
+        </div>
+
+        <div id="cart-items-container">
+            </div>
+
+        <div id="cart-summary" class="glass-panel" style="display: none; padding: 2rem; margin-top: 2rem; text-align: right;">
+            <h3 style="color: var(--text-muted); font-weight: 400;">Total</h3>
+            <h1 id="cart-total-price" style="margin: 0.5rem 0 1.5rem; font-weight: 400;">₹0</h1>
+            <button class="btn-large">Proceed to Checkout</button>
+        </div>
+    </main>
+
+    <script>
+        // --- NAVIGATION LOGIC ---
+        const sections = ['home', 'design', 'community', 'bulk', 'cart'];
+        
+        function navigate(targetId) {
+            sections.forEach(id => {
+                // Hide all sections
+                document.getElementById(id).classList.remove('active');
+                // Remove active class from nav links
+                const navLink = document.getElementById(`nav-${id}`);
+                if(navLink) navLink.classList.remove('active');
+            });
+            
+            // Show target section
+            document.getElementById(targetId).classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Highlight nav link
+            const targetNav = document.getElementById(`nav-${targetId}`);
+            if(targetNav) targetNav.classList.add('active');
+        }
+
+        // --- DESIGN STUDIO STATE ---
+        let currentGarment = 'T-Shirt';
+        let currentPrice = 699;
+        let generatedDesignStatus = 'No Graphic Generated';
+
+        function selectGarment(element, garmentName, price) {
+            // Remove 'selected' class from all buttons
+            document.querySelectorAll('.cloth-btn').forEach(btn => btn.classList.remove('selected'));
+            // Add to clicked button
+            element.classList.add('selected');
+            
+            // Update state
+            currentGarment = garmentName;
+            currentPrice = price;
+            
+            // Update UI
+            document.getElementById('current-price').innerText = `₹${price}`;
+        }
+
+        // --- GUARANTEED IMAGE GENERATOR FOR PITCH DEMO ---
+        function simulateAIGeneration() {
+            const promptBox = document.getElementById('ai-prompt').value;
+            const mockup = document.getElementById('mockup-display');
+            
+            if(!promptBox.trim()) {
+                alert("Please enter a design prompt first!");
+                return;
+            }
+
+            // UI Loading State
+            mockup.innerHTML = `<span style="color: var(--primary-accent);">Generating graphic... ⚡</span>`;
+            
+            // Enhance prompt for T-shirt graphics
+            const enhancedPrompt = promptBox + " graphic t-shirt design, vector art, black background, high resolution, isolated";
+            
+            // Using a direct, keyless Image API perfect for frontend demos (Bypasses CORS entirely)
+            const imageUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(enhancedPrompt) + "?width=512&height=512&nologo=true";
+
+            // Create a virtual image to preload it smoothly
+            const img = new Image();
+            img.src = imageUrl;
+            
+            img.onload = function() {
+                // Show the successful AI image once it finishes downloading
+                mockup.innerHTML = `
+                    <img src="${imageUrl}" style="width: 180px; height: 180px; object-fit: contain; border-radius: 8px; border: 2px dashed var(--primary-accent); background: #000;" alt="Generated Graphic" />
+                    <span style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">Applied to ${currentGarment}</span>
+                `;
+                
+                // Save prompt state for the Cart
+                generatedDesignStatus = promptBox; 
+            };
+
+            img.onerror = function() {
+                mockup.innerHTML = `
+                    <span style="color: #ff4444; font-weight: bold;">Image Failed to Load!</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 10px;">Try clicking generate again.</span>
+                `;
+            };
+        }
+
+        // --- CART LOGIC ---
+        let cart = [];
+
+        function addDesignToCart() {
+            if(generatedDesignStatus === 'No Graphic Generated') {
+                alert("Please generate a design before adding to cart!");
+                return;
+            }
+
+            cart.push({
+                name: `Custom AI ${currentGarment}`,
+                detail: `Prompt: "${generatedDesignStatus.substring(0, 30)}..."`,
+                price: currentPrice
+            });
+            
+            updateCartUI();
+            alert("Added to Cart successfully!");
+        }
+
+        function addCommunityItem(itemName, price) {
+            cart.push({
+                name: itemName,
+                detail: "Community Creator Drop",
+                price: price
+            });
+            
+            updateCartUI();
+            alert("Community item added to Cart!");
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const counter = document.getElementById('cart-counter');
+            const container = document.getElementById('cart-items-container');
+            const summary = document.getElementById('cart-summary');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            // Update nav button
+            counter.innerText = `Cart [${cart.length}]`;
+
+            // Clear container
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                summary.style.display = 'none';
+            } else {
+                emptyMsg.style.display = 'none';
+                summary.style.display = 'block';
+
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    
+                    const div = document.createElement('div');
+                    div.className = 'cart-item glass-panel';
+                    div.innerHTML = `
+                        <div>
+                            <h3 style="margin-bottom: 5px; font-weight: 400;">${item.name}</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">${item.detail}</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 2rem;">
+                            <h2 style="font-weight: 400;">₹${item.price}</h2>
+                            <button class="action-btn" style="background: rgba(255,0,0,0.1); color: #ff6b6b; border-color: rgba(255,0,0,0.2);" onclick="removeItem(${index})">Remove</button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+
+                totalPriceEl.innerText = `₹${total}`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+/* --- VERDANT NATURE THEME & GLASSMORPHISM --- */
+        :root {
+            /* The signature pale lime/neon green from the reference */
+            --primary-accent: #d4ff7a; 
+            --primary-gradient: linear-gradient(135deg, #d4ff7a 0%, #a2f241 100%);
+            
+            /* Darker, greener glass effects */
+            --glass-bg: rgba(10, 15, 10, 0.45);
+            --glass-border: rgba(212, 255, 122, 0.15);
+            --glass-blur: blur(24px);
+            
+            --text-light: #ffffff;
+            --text-muted: #a3b899; /* Green-tinted grey for muted text */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: #050805;
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            /* Dark Mossy Background Image to match the reference */
+            background-image: 
+                linear-gradient(to bottom, rgba(5, 8, 5, 0.7) 0%, rgba(5, 8, 5, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Ambient Glowing Orbs (Adjusted to green/yellow) */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: #4caf50;
+            top: -150px; left: -150px;
+        }
+        .orb-2 {
+            width: 600px; height: 600px;
+            background: #d4ff7a;
+            bottom: -250px; right: -150px;
+            opacity: 0.15;
+        }
+
+        /* Glass Utility Classes */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255,255,255,0.1);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 100;
+            background: rgba(5, 8, 5, 0.5);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo::before {
+            content: '🌿'; /* Little nod to the verdant theme */
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-light);
+        }
+
+        /* Primary Accent Buttons */
+        .cart-nav-btn {
+            background: var(--primary-gradient);
+            color: #050805;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(212, 255, 122, 0.2);
+        }
+        .cart-nav-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 0 25px rgba(212, 255, 122, 0.4);
+        }
+
+        /* --- PAGE CONTAINERS --- */
+        .page-section {
+            display: none;
+            padding: 10rem 5% 4rem;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME PAGE --- */
+        .hero {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            letter-spacing: -1px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .btn-large {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            background: var(--primary-gradient);
+            color: #050805;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(212, 255, 122, 0.2);
+        }
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(212, 255, 122, 0.5);
+        }
+
+        .how-it-works-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .step-card {
+            flex: 1;
+            padding: 2.5rem 2rem;
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .step-card:hover { 
+            transform: translateY(-5px); 
+            border-color: rgba(212, 255, 122, 0.4);
+        }
+        .step-number {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-number::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: rgba(212, 255, 122, 0.2);
+            border-radius: 50%;
+            border: 1px solid var(--primary-accent);
+        }
+        .step-card h3 {
+            font-weight: 400;
+            font-size: 1.3rem;
+        }
+
+        /* --- DESIGN PAGE --- */
+        .design-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .design-controls, .design-preview { padding: 3rem; }
+
+        .input-box {
+            width: 100%;
+            height: 120px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 300;
+            resize: none;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+        .input-box:focus { outline: none; border-color: var(--primary-accent); }
+
+        .clothing-types {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+        }
+        .cloth-btn {
+            flex: 1;
+            padding: 1.2rem 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .cloth-btn.selected {
+            background: rgba(212, 255, 122, 0.08);
+            border-color: var(--primary-accent);
+            box-shadow: inset 0 0 20px rgba(212, 255, 122, 0.05);
+        }
+
+        .mockup-area {
+            width: 100%;
+            height: 400px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(212, 255, 122, 0.3);
+            flex-direction: column;
+            margin-bottom: 2rem;
+        }
+
+        /* --- COMMUNITY PAGE --- */
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .community-card { padding: 1.5rem; transition: transform 0.3s; }
+        .community-card:hover { transform: translateY(-5px); }
+        .com-img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+        .com-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* --- BULK PAGE --- */
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus { outline: none; border-color: var(--primary-accent); }
+
+        /* --- CART PAGE --- */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        button.action-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            transition: all 0.3s;
+        }
+        button.action-btn:hover { 
+            background: var(--primary-accent); 
+            color: #000;
+            border-color: var(--primary-accent);
+        }
